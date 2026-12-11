@@ -5,11 +5,12 @@
 | สัปดาห์ | เรื่อง | สไลด์มีแอนิเมชัน | PDF |
 |---|---|---|---|
 | 1 | Web · Git · AI | [week01/index.html](week01/index.html) | [week01/week01-slides.pdf](week01/week01-slides.pdf) |
+| 2 | JavaScript · TypeScript | [week02/index.html](week02/index.html) | [week02/week02-slides.pdf](week02/week02-slides.pdf) |
 
 ## วิธีเปิดสไลด์แอนิเมชัน
 
 1. กดปุ่ม **Code** > **Download ZIP** แล้วแตกไฟล์
-2. ดับเบิลคลิก `week01/index.html` ให้เปิดใน Browser
+2. ดับเบิลคลิก `weekNN/index.html` (เช่น `week02/index.html`) ให้เปิดใน Browser
 3. กดลูกศรขวาหรือ Space เพื่อไปต่อ ลูกศรซ้ายเพื่อย้อน พิมพ์เลขหน้าแล้วกด Enter เพื่อกระโดด
 
 หน้าเว็บของ GitHub จะแสดง HTML เป็นโค้ด จึงต้องดาวน์โหลดก่อนเปิด ฟอนต์โหลดจากอินเทอร์เน็ต
