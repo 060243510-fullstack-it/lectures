@@ -6,6 +6,7 @@
 |---|---|---|---|
 | 1 | Web · Git · AI | [week01/index.html](week01/index.html) | [week01/week01-slides.pdf](week01/week01-slides.pdf) |
 | 2 | JavaScript · TypeScript | [week02/index.html](week02/index.html) | [week02/week02-slides.pdf](week02/week02-slides.pdf) |
+| 2 (ชดเชย) | JavaScript · TypeScript · DOM · Event · Lab 2 | [week02-makeup/index.html](week02-makeup/index.html) | [week02-makeup/week02-makeup-slides.pdf](week02-makeup/week02-makeup-slides.pdf) |
 
 ## วิธีเปิดสไลด์แอนิเมชัน
 
