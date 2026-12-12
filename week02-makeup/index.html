@@ -9,6 +9,9 @@ pre{font-variant-ligatures:none}
 .packet{position:absolute;left:0;top:0;z-index:20;padding:4px 18px;border-radius:999px;background:#C2410C;color:#fff;
   font:700 22px/36px 'Noto Sans Thai',sans-serif;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.28);pointer-events:none;opacity:0}
 #bar{position:absolute;left:0;bottom:0;height:5px;background:linear-gradient(90deg,#F5A31F,#EE6A22);z-index:30;transition:width .3s}
+#copy{position:fixed;display:none;z-index:50;padding:6px 14px;border:0;border-radius:8px;background:#1F2937;color:#fff;
+  font:600 15px/1.3 'Noto Sans Thai',sans-serif;cursor:pointer;opacity:.92;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+#copy:hover{background:#C2410C;opacity:1}
 #info{position:fixed;left:12px;bottom:8px;font:14px/1.4 'Noto Sans Thai',sans-serif;color:#9CA3AF}
 </style></head><body><main id="stage"><section class="slide" data-key="Main" data-num="1"><div style="position: relative; width: 1280px; height: 720px; overflow: hidden; background: #FFFFFF; color: #0B0B0B; font-family: 'Noto Sans Thai', sans-serif">
 <div aria-hidden="true" style="position: absolute; left: 936px; top: -150px; width: 420px; height: 475px; background: linear-gradient(135deg, #F5A31F, #EE6A22); clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></div><div aria-hidden="true" style="position: absolute; left: 846px; top: 248px; width: 168px; height: 190px; background: #F5A31F; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></div><svg aria-hidden="true" style="position: absolute; left: 1078px; top: 258px" width="200" height="226" viewBox="0 0 200 226" fill="none"><polygon points="100.0,3 197,56.5 197,169.5 100.0,223 3,169.5 3,56.5" stroke="#F5A31F" stroke-width="3"></polygon></svg><svg aria-hidden="true" style="position: absolute; left: 1150px; top: 522px" width="106" height="120" viewBox="0 0 106 120" fill="none"><polygon points="53.0,2 104,30.0 104,90.0 53.0,118 2,90.0 2,30.0" stroke="#F9CF63" stroke-width="2"></polygon></svg><div style="position: absolute; left: 80px; top: 64px; font-size: 22px; font-weight: 700; letter-spacing: .22em; color: #C2410C">LECTURE 02–03</div><div style="position: absolute; left: 80px; top: 150px; width: 780px; display: flex; flex-direction: column; gap: 24px"><h1 style="margin: 0; font-family: 'Kanit', sans-serif; font-weight: 800; font-size: 72px; line-height: 1.15">JAVASCRIPT ·<br>TYPESCRIPT · DOM</h1><div style="font-size: 30px; line-height: 1.5; color: #4B5563">สร้างแอปยืม-คืนอุปกรณ์ให้ครบชิ้น ตั้งแต่ข้อมูลจนถึงหน้าจอ</div><div style="font-size: 28px; line-height: 1.5; font-weight: 700; color: #C2410C">โดย ทนงศักดิ์ อินเทียน</div></div><div style="position: absolute; left: 80px; bottom: 56px; display: flex; flex-direction: column; gap: 4px; font-size: 22px; line-height: 1.5; color: #4B5563"><div>Full Stack · ภาคการศึกษา 2/2569 · คาบชดเชย สัปดาห์ที่ 2–3</div><div>ภาควิชาเทคโนโลยีสารสนเทศ คณะเทคโนโลยีและการจัดการอุตสาหกรรม</div><div>มจพ. วิทยาเขตปราจีนบุรี</div></div>
@@ -623,7 +626,7 @@ pre{font-variant-ligatures:none}
 </div></section><section class="slide" data-key="QA" data-num="112"><div style="position: relative; width: 1280px; height: 720px; overflow: hidden; background: #FFFFFF; color: #0B0B0B; font-family: 'Noto Sans Thai', sans-serif">
 <div aria-hidden="true" style="position: absolute; left: -48px; top: 76px; width: 196px; height: 62px; border-radius: 10px; background: linear-gradient(90deg, #F5A31F, #F9CF63); transform: rotate(-28deg)"></div><h1 style="position: absolute; left: 100px; top: 200px; margin: 0; font-family: 'Kanit', sans-serif; font-weight: 800; font-size: 170px; line-height: 1.3; color: #C2410C">Q&amp;A</h1><div style="position: absolute; left: 100px; top: 440px; width: 800px; font-size: 44px; line-height: 1.5; color: #0B0B0B; font-weight: 700; text-align: left">มีคำถามไหม</div><div style="position: absolute; left: 100px; top: 516px; width: 800px; font-size: 28px; line-height: 1.55; color: #4B5563; font-weight: 400; text-align: left">JavaScript, TypeScript, DOM, Event หรือ Lab 2</div><div aria-hidden="true" style="position: absolute; left: 990px; top: 150px; width: 220px; height: 248px; background: linear-gradient(135deg, #F5A31F, #EE6A22); clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></div><div aria-hidden="true" style="position: absolute; left: 1090px; top: 390px; width: 120px; height: 136px; background: #F9CF63; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)"></div>
   <div style="position: absolute; right: 40px; bottom: 28px; font-size: 22px; color: #4B5563">112</div>
-</div></section><div id="bar"></div></main><div id="info">→ / คลิก ขั้นถัดไป · ← ย้อน · [ ] ข้ามหน้า · เลขหน้า+Enter · R เล่นใหม่ · A อัตโนมัติ · F เต็มจอ</div><script>
+</div></section><div id="bar"></div></main><button id="copy" type="button"></button><div id="info">→ / คลิก ขั้นถัดไป · ← ย้อน · [ ] ข้ามหน้า · เลขหน้า+Enter · R เล่นใหม่ · เอาเมาส์วางบนโค้ดเพื่อคัดลอก · A อัตโนมัติ · F เต็มจอ</div><script>
 (function () {
   var STEPS = {"AFilterSteps": [["!6", "11", ["fly", "6", "16", "true"], "16"], ["!7", "12"], ["!8", "13", ["fly", "8", "17", "true"], "17"], ["!9", "14"], ["!10", "15", ["fly", "10", "18", "true"], "18"]], "AMapSteps": [["!6", ["fly", "6", "10", "i.name"], "10"], ["!7", ["fly", "7", "11", "i.name"], "11"], ["!8", ["fly", "8", "12", "i.name"], "12"], ["13"]], "AFindSteps": [["!6", "11"], ["!7", "12"], ["!8", "13", ["fly", "8", "16", "เจอแล้ว"], "16", "14", "15"]], "ASomeEvery": [["!5", "!9", "13", "15"], ["!6", "!10", "14", "16", "21", "22", "17", "18", "19", "20"]], "ASortWhy": [["4"], ["5", "6", "7"], ["8", "9"]], "AMapSpread": [["!4", ["fly", "4", "8", "{ ...it, status }"], "8"], ["!5", ["fly", "5", "9", "it"], "9"], ["!6", ["fly", "6", "10", "it"], "10"]], "DRenderTrace": [["!3:0", "5"], ["!3:1-4", "6", "4.1.0"], ["!3:1-4", "7", "4.1.1"], ["!3:1-4", "8", "4.1.2"]], "CPractice": [["5"], ["7"], ["9"], ["11"]], "DPractice": [["5"], ["7"], ["9"], ["11"]], "EPractice": [["5"], ["7"], ["9"], ["11"]], "APipeline": [["3", "4", "5"], ["6", "7", "8", "9", "10", ["fly", "3", "9", "ผ่าน"], ["fly", "5", "10", "ผ่าน"]], ["11", "12", "13", "14"]], "AMutate": [["3"], ["4"]], "ARef": [["3", "4", "5", "6", "7", "8", "9", "10"], ["11", "12", "15"], ["13", "14", "16"]], "BErased": [["3"], ["4", "5", "6"], ["7"]], "BNarrow": [["3"], ["4", "5"], ["6", "7"], ["8"]], "CFlow": [["3"], ["4", "7"], ["5", "6", "8"], ["9"]], "DRender": [["6"], [["fly", "6", "3", "บันทึก"], "3"], [["fly", "3", "4", "items"], "4"], [["fly", "4", "5", "วาด"], "5"], [["fly", "5", "6", "ผู้ใช้กด"]]], "DTree": [["3"], ["4", "5", "6"], ["7", "8", "9", "10", "11"]], "EBubble": [["!6"], ["!5", ["fly", "6", "5", "click"]], ["!4", ["fly", "5", "4", "click"]], ["!3", ["fly", "4", "3", "click"]], ["9", "10", "11"]], "EDelegation": [["!4", ["fly", "4", "3", "click"]], ["!5", ["fly", "5", "3", "click"]], ["!3"]], "ELoop": [["!3:4"], ["!3:7"], ["!3:11"], ["!3:12"], ["!3:13"], ["!3:14-16"]]};
   var cohort = 'it';
@@ -844,6 +847,45 @@ pre{font-variant-ligatures:none}
   function showInfo() { info.style.opacity = 1; clearTimeout(hide); hide = setTimeout(function () { info.style.opacity = 0; }, 4000); }
   addEventListener('mousemove', showInfo);
   showInfo();
+
+  // copy button: appears over the code block under the mouse (outside the slide DOM, so step paths are unaffected)
+  var copyBtn = document.getElementById('copy'), copyPre = null, copyHide = null, copyLabel = 'คัดลอกโค้ด';
+  function preText(pre) {
+    var l = pre.querySelectorAll('.ln');
+    return l.length ? [].map.call(l, function (x) { return x.textContent; }).join('\n') : pre.textContent;
+  }
+  function visible(el) {
+    for (; el && el !== stage; el = el.parentElement) if (getComputedStyle(el).opacity === '0') return false;
+    return true;
+  }
+  function placeCopy(pre) {
+    var r = pre.getBoundingClientRect(), b = stage.getBoundingClientRect();
+    copyBtn.style.display = 'block';
+    copyBtn.style.left = Math.min(r.right, b.right) - copyBtn.offsetWidth - 8 + 'px';
+    copyBtn.style.top = Math.max(r.top, b.top) + 8 + 'px';
+  }
+  stage.addEventListener('mouseover', function (e) {
+    var pre = e.target.closest && e.target.closest('pre');
+    if (!pre || !visible(pre)) return;
+    clearTimeout(copyHide); copyPre = pre; copyBtn.textContent = copyLabel; placeCopy(pre);
+  });
+  stage.addEventListener('mouseout', function (e) {
+    if (e.target.closest && e.target.closest('pre')) copyHide = setTimeout(function () { copyBtn.style.display = 'none'; }, 400);
+  });
+  copyBtn.addEventListener('mouseover', function () { clearTimeout(copyHide); });
+  copyBtn.addEventListener('mouseout', function () { copyHide = setTimeout(function () { copyBtn.style.display = 'none'; }, 400); });
+  copyBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    var t = copyPre ? preText(copyPre) : '';
+    function done() { copyBtn.textContent = 'คัดลอกแล้ว ✓'; placeCopy(copyPre); setTimeout(function () { copyBtn.textContent = copyLabel; }, 1500); }
+    function fallback() {
+      var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select();
+      try { document.execCommand('copy'); done(); } catch (x) { copyBtn.textContent = 'คัดลอกไม่ได้'; }
+      a.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  });
+  addEventListener('keydown', function () { copyBtn.style.display = 'none'; });
 
   fit();
   var m = location.hash.match(/^#(\d+)(?:\.(\d+))?/);
