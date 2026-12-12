@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Fundamental สรุปคลิป</title>
+<meta name="claude:search" content="สรุปละเอียดของคลิป Software Fundamental คืออะไร ของ mikelopster พร้อมภาพหน้าจอจากคลิป อ่านไล่ตามหัวข้อ: นิยาม, คำถามวัด 3 ข้อ, บันได 4 ขั้นของการตรวจงาน AI, ห้าชั้นของ Software Fundamental ตาม SWEBOK v4 และตัวอย่างการใช้งาน หน้าเอกสารพื้นขาวตัวอักษรเข้ม มีแถบสีเหลืองเน้นข้อสรุปหลัก เป็นบันทึกสรุปวิดีโอ (video notes)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#e9edf1);--mute:light-dark(#4a5560,#a7b1bb);--line:light-dark(#dde2e7,#2a323a);--soft:light-dark(#f4f6f8,#171d23);--y:#ffd84a;--yink:#101418;--slate:light-dark(#3b4752,#c3ccd5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Manrope,'Noto Sans Thai',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:0 0 6px;font-weight:800}
+h3{font-size:20px;margin:28px 0 8px;font-weight:700}
+p{margin:0 0 14px;max-width:70ch}
+.meta{color:var(--mute);font-size:15px;margin-bottom:22px}
+.meta a{color:inherit}
+.time{display:inline-block;font:600 14px 'JetBrains Mono','Noto Sans Thai',monospace;color:var(--mute);margin-bottom:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.slab{background:var(--y);color:var(--yink);padding:22px 24px;border-radius:6px;font-size:clamp(19px,2.2vw,23px);line-height:1.5;font-weight:700}
+.slab small{display:block;font-size:15px;font-weight:600;margin-top:10px;opacity:.8}
+figure{margin:18px 0 26px}
+figure img{width:100%;height:auto;display:block;border-radius:6px;border:1px solid var(--line)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-block:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:2}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:99px;background:var(--soft)}
+nav.scroll a:focus-visible,nav.scroll a:hover{background:var(--y);color:var(--yink)}
+@media(max-width:900px){nav.scroll{position:static}.hero{grid-template-columns:1fr}}
+section{border-bottom:1px solid var(--line)}
+section:nth-of-type(even){background:var(--soft)}
+.tbl{overflow-x:auto;margin:14px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700;background:var(--soft)}
+section:nth-of-type(even) th{background:var(--bg)}
+td:first-child{font-weight:700;white-space:nowrap}
+.steps{display:grid;gap:10px;margin:16px 0 22px}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;padding:14px 16px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.num{font:800 22px Manrope,sans-serif;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.step.hot .num{background:var(--y);color:var(--yink)}
+.step b{display:block}
+.step span{color:var(--mute);font-size:15.5px}
+.bars{margin:14px 0 22px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:12px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;border-radius:3px;background:var(--slate)}
+.bar.f i{background:var(--y)}
+.layers{display:grid;gap:8px;margin:16px 0 22px}
+.layer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:14px 16px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.layer .num{background:var(--y);color:var(--yink)}
+.layer p{margin:2px 0 0;color:var(--mute);font-size:15.5px}
+.kw{font:14px/1.9 'JetBrains Mono','Noto Sans Thai',monospace}
+.kw code{background:var(--soft);padding:2px 6px;border-radius:4px;margin-right:4px;white-space:nowrap}
+section:nth-of-type(even) .kw code{background:var(--bg)}
+.q{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:16px 0 22px}
+.q div{background:var(--ink);color:var(--bg);padding:16px;border-radius:6px;font-weight:700;line-height:1.45}
+.q div small{display:block;font:600 13px Manrope,sans-serif;opacity:.7;margin-bottom:6px}
+ul{margin:0 0 16px;padding-left:22px}li{margin-bottom:6px;max-width:70ch}
+blockquote{margin:16px 0;padding:14px 18px;border-left:0;background:var(--y);color:var(--yink);border-radius:6px;font-weight:600;max-width:70ch}
+.note{font-size:14px;color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:600px){table{font-size:13.5px}td:first-child{white-space:normal}.bar{grid-template-columns:110px minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+<div>
+<h1>Software Fundamental คืออะไร ?</h1>
+<p class="meta">สรุปจากคลิปของ mikelopster · ความยาว 56:49 นาที · เผยแพร่ 23 ส.ค. 2569 · <a href="https://www.youtube.com/watch?v=lghDsesnWmU">ดูคลิปบน YouTube</a></p>
+<div class="slab">AI ทำให้ "เขียนโค้ด" ถูกลงจนแทบฟรี แต่ "รู้ว่าอันไหนถูก" ยังแพงเท่าเดิม Software Fundamental คือความรู้ที่ใช้ตรวจงานนั้น
+<small>มันไม่ได้สำคัญน้อยลงเพราะ AI แค่ย้ายจากตอนพิมพ์โค้ด ไปอยู่ตอนตัดสินใจว่าจะรับหรือไม่รับสิ่งที่ AI ส่งมา</small></div>
+</div>
+<figure>
+<img src="img/f0170.jpg" alt="กราฟเทียบต้นทุนการเขียนกับต้นทุนการตรวจ ในยุคพิมพ์โค้ดเองและยุคที่ AI เขียน" width="1280" height="720">
+<figcaption>02:50 กราฟในคลิป: ยุค AI ต้นทุนการเขียนลดลงมาก แต่ต้นทุนการตรวจแทบไม่เปลี่ยน</figcaption>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="หัวข้อ">
+<a href="#why">ทำไมต้องพูดเรื่องนี้</a>
+<a href="#definition">นิยาม</a>
+<a href="#three-q">คำถามวัด 3 ข้อ</a>
+<a href="#ai-era">ยุค AI</a>
+<a href="#verify">บันได 4 ขั้น</a>
+<a href="#layers">ห้าชั้น</a>
+<a href="#l1">ชั้น 1</a>
+<a href="#l2">ชั้น 2</a>
+<a href="#l3">ชั้น 3</a>
+<a href="#l4">ชั้น 4</a>
+<a href="#l5">ชั้น 5</a>
+<a href="#examples">ตัวอย่างใช้งาน</a>
+<a href="#summary">สรุป</a>
+</nav>
+
+<main>
+
+<section id="why" class="band"><div class="wrap">
+<span class="time">00:00 – 06:00</span>
+<h2>ต้นทุนการเขียนลดลง ต้นทุนการตรวจไม่ลด</h2>
+<p>ไมค์ได้แรงบันดาลใจจากการคุยกับผู้เรียนหลังสอนหัวข้อ AI Coding Agent SDLC คนมักพูดว่า "ถ้าจะใช้ AI ให้ดีต้องมี Software Fundamental" แต่ไม่มีใครนิยามว่าความรู้ระดับไหนนับเป็น fundamental คลิปนี้จึงตั้งใจนิยามคำนี้ ไม่ได้สอนทุกหัวข้อ</p>
+<p>เมื่อ 5 ปีก่อน การสร้างเว็บหนึ่งเว็บต้องเรียน HTML, CSS, JavaScript, backend, database แล้วตามด้วย framework (ช่อง mikelopster เริ่มจากซีรีส์ Web Development 101) วันนี้ถ้าเขียน requirement ชัดพอ vibe coding ก็ได้เว็บออกมาเกือบทั้งเว็บ</p>
+<p>สิ่งที่เปลี่ยนคือต้นทุนการเขียน แต่ในงานซอฟต์แวร์จริง สัดส่วนงานตรวจยังเท่าเดิม บางคนว่ามากขึ้นด้วยซ้ำเพราะไม่ได้เขียนเอง ถ้าคำตอบของการตรวจคือ "ก็ให้ AI ตรวจ" นั่นคือ vibe coding เต็มตัว และเมื่อระบบเริ่มช้าหรือมีปัญหาบน production เราจะตอบไม่ได้ว่าเกิดจากอะไร</p>
+</div></section>
+
+<section id="definition" class="band"><div class="wrap">
+<span class="time">06:03 – 16:16</span>
+<h2>นิยาม: ความรู้ที่ยังจริงแม้เปลี่ยนทุกอย่างรอบตัว</h2>
+<blockquote>Software Fundamental คือความรู้ที่อธิบายว่าซอฟต์แวร์ "ทำงานได้อย่างไร" และ "พังได้อย่างไร" ในระดับที่ยังจริงอยู่ แม้เปลี่ยนภาษา เปลี่ยน framework เปลี่ยนบริษัท หรือเปลี่ยนไปให้ AI เป็นคนพิมพ์</blockquote>
+<p>คำที่ต้องเน้นคือ "ยังจริงอยู่แม้เปลี่ยน…" ไม่ใช่คำว่ายากหรือง่าย Fundamental ไม่ได้แปลว่า "ของสำหรับมือใหม่" เรื่องพื้นฐานอย่างการเลือกโครงสร้างข้อมูลให้เหมาะกับรูปแบบการอ่านเขียน เป็นเรื่องที่คนทำงานสิบปีก็ยังพลาด ส่วน flag ตัวหนึ่งของ CLI ใช้เวลาเรียนสามนาที</p>
+<h3>ความรู้แต่ละแบบมีอายุไม่เท่ากัน</h3>
+<div class="bars" role="img" aria-label="อายุโดยประมาณของความรู้แต่ละแบบ ตามกราฟในคลิป">
+<div class="bar"><span>flag ของ CLI ตัวนี้</span><i style="width:3%"></i></div>
+<div class="bar"><span>API ของ framework ปีนี้</span><i style="width:6%"></i></div>
+<div class="bar"><span>ภาษาหนึ่งภาษา</span><i style="width:22%"></i></div>
+<div class="bar f"><span>การออกแบบ interface</span><i style="width:72%"></i></div>
+<div class="bar f"><span>ความซับซ้อนของ algorithm</span><i style="width:94%"></i></div>
+</div>
+<p class="note">แกนนอน 0–50 ปี ประมาณจากกราฟในคลิป แถบสีเหลืองคือสิ่งที่นับเป็น Software Fundamental</p>
+<p>ตัวอย่างความรู้ที่ใช้มา 40–50 ปีแล้วยังใช้ได้: Big O, algorithm หาเส้นทางสั้นที่สุด, การออกแบบ relational database, OOP ส่วนภาษาอย่าง Rust หรือ Go, API ของ framework หรือคำสั่ง CLI แต่ละเวอร์ชันมีอายุสั้นกว่ามาก ตัวอย่างที่ชัดคือ <b>index ของ database</b> ซึ่งเป็นหลักการเรียงข้อมูลให้ค้นเร็ว ใช้ได้เหมือนกันทั้ง PostgreSQL, MySQL และ MongoDB</p>
+<figure>
+<img src="img/f0370.jpg" alt="ภาพบทความ: นิยาม Software Fundamental และกราฟอายุของความรู้" loading="lazy" width="1280" height="720">
+<figcaption>06:10 นิยามและกราฟ "เส้นแบ่งที่ใช้ได้จริง – ความรู้นี้ยังจริงอยู่อีกกี่ปี"</figcaption>
+</figure>
+<h3>ความรู้ของเครื่องมือ เทียบกับความรู้พื้นฐานข้างใต้</h3>
+<div class="tbl"><table>
+<thead><tr><th>งาน</th><th>ความรู้ของเครื่องมือ</th><th>ความรู้พื้นฐานที่อยู่ข้างใต้</th></tr></thead>
+<tbody>
+<tr><td>หน้าเว็บ</td><td>syntax ของ React/Vue เวอร์ชันนี้</td><td>rendering model, state, การ diff และต้นทุนของการ re-render</td></tr>
+<tr><td>ข้อมูล</td><td>คำสั่งของ ORM ตัวที่ใช้อยู่</td><td>relational model, index, transaction, isolation level</td></tr>
+<tr><td>deploy</td><td>ปุ่มใน console ของ cloud เจ้านี้</td><td>process, port, filesystem, network, การเก็บ config นอก code</td></tr>
+<tr><td>เทส</td><td>API ของ test library</td><td>การออกแบบ test case, boundary, invariant, ความ deterministic</td></tr>
+<tr><td>งานกับ AI</td><td>prompt ที่ได้ผลกับโมเดลตัวนี้</td><td>การอธิบายปัญหาให้ชัด, การตั้งเงื่อนไขรับงาน, การตรวจผล</td></tr>
+</tbody></table></div>
+<p>คอลัมน์กลางเปลี่ยนทุก 2–3 ปี คอลัมน์ขวาเปลี่ยนทุก 20–30 ปี ไมค์ยกตัวอย่างว่าคนทำ DevOps ย้ายจาก AWS ไป Google Cloud ต้องเรียนเครื่องมือใหม่อยู่ช่วงหนึ่ง แต่ความรู้ข้างล่าง (network, process, filesystem, การเก็บ config บน Linux) ยังเป็นชุดเดิม เช่นเดียวกับ framework หน้าเว็บที่แกนเหมือนกันคือ rendering model และการจัดการ state</p>
+<figure>
+<img src="img/f0660.jpg" alt="ภาพบทความ: ตารางสิ่งที่คนมักคิดว่าเป็นเรื่องเดียวกัน แยกเป็นความรู้ของเครื่องมือและความรู้พื้นฐาน" loading="lazy" width="1280" height="720">
+<figcaption>11:00 ตารางในคลิป</figcaption>
+</figure>
+</div></section>
+
+<section id="three-q" class="band"><div class="wrap">
+<span class="time">ราว 12:50 – 16:16</span>
+<h2>คำถามวัด 3 ข้อ: ต้องตอบ "ใช่" ทั้งสามข้อ</h2>
+<div class="q">
+<div><small>1 · transfer</small>ย้ายข้ามได้ไหม ถ้าพรุ่งนี้ต้องเขียนภาษาอื่นหรือ framework อื่น ความรู้นี้ยังใช้ได้ไหม</div>
+<div><small>2 · explanatory power</small>อธิบายความพังได้ไหม ช่วยตอบว่า "ทำไมมันถึงพังแบบนี้" ได้ หรือช่วยได้แค่ "ต้องพิมพ์อะไรถึงจะหาย"</div>
+<div><small>3 · durability</small>อีกสิบปียังจริงไหม ถ้าผูกกับเลขเวอร์ชันหรือชื่อผลิตภัณฑ์ ก็มีแนวโน้มไม่ใช่พื้นฐาน</div>
+</div>
+<p>ข้อควรระวัง: นิยามนี้ไม่ได้แปลว่าความรู้ของเครื่องมือไม่มีค่า งานจริงจ่ายเงินให้เราเพราะเราใช้เครื่องมือเป็น นิยามนี้ใช้ตัดสินใจว่าจะ "ลงแรงเรียนให้ลึก" กับเรื่องไหน</p>
+<p>ไมค์ยกตัวอย่างงาน AI: prompt engineering (อธิบายปัญหาให้ชัด, ใส่ context, กำหนด output) ยังใช้ได้และมีแนวโน้มเป็นพื้นฐาน แต่ prompt template ที่เคยได้ผลกับโมเดลรุ่นก่อนเลิกใช้ไปแล้วเมื่อมี coding agent ส่วน context engineering ไมค์มองว่ามีแนวโน้มเป็นพื้นฐาน แต่ยังต้องรอดู เพราะถ้าแกนของ AI ไม่ใช่ transformer อีกต่อไป ความรู้ชุดนี้อาจถูกล้างทั้งหมด</p>
+<p>เขาใช้คำถามสามข้อนี้กับทุกเรื่องในชีวิต ไม่ใช่แค่ซอฟต์แวร์ เช่น ความรู้เรื่องวงจรไฟฟ้าอธิบายได้ไหมว่าทำไมหม้อหุงข้าวพัง ถ้าได้ ความรู้นั้นคือพื้นฐาน</p>
+<figure>
+<img src="img/f0900.jpg" alt="ภาพบทความ: แผนภาพสามคำถามที่ใช้ตัดว่าเรื่องที่กำลังเรียนเป็นพื้นฐานหรือคู่มือเครื่องมือ" loading="lazy" width="1280" height="720">
+<figcaption>15:00 แผนภาพ "ใช้ตัดว่าสิ่งที่กำลังเรียน เป็นพื้นฐานหรือคู่มือเครื่องมือ"</figcaption>
+</figure>
+</div></section>
+
+<section id="ai-era" class="band"><div class="wrap">
+<span class="time">16:16 – 19:14</span>
+<h2>ยุค AI ยิ่งต้องแน่น เพราะ AI เป็นตัวคูณ</h2>
+<p>ข้อสรุปที่ตรงกันของงานสำรวจใหญ่ในปี 2025 คือ AI ไม่ได้ดีหรือแย่ แต่เป็น <b>ตัวคูณ</b> มันขยายทั้งความแข็งแรงและความหลวมที่มีอยู่แล้วให้ใหญ่ขึ้นในอัตราเดียวกัน</p>
+<ul>
+<li><b>รายงาน DORA 2025</b> (State of AI-assisted Software Development จาก Google Cloud, ผู้ตอบเกือบ 5,000 คน): AI ทำหน้าที่ amplifier ทีมที่ระบบดีอยู่แล้วได้ประโยชน์มาก ทีมที่มีปัญหาเดิมจะเห็นปัญหาชัดขึ้น และผู้ตอบเกิน 80% เชื่อว่า AI เพิ่ม productivity ให้ตัวเอง</li>
+<li><b>การทดลองของ METR</b> (developer 16 คน, 246 งาน, repo ที่ตัวเองดูแล, เครื่องมือต้นปี 2025): คนในการทดลองรู้สึกว่าเร็วขึ้น 20% แต่จับเวลาจริงช้าลง 19% ห่างกัน 39 จุดในคนกลุ่มเดียวกันและงานเดียวกัน</li>
+</ul>
+<div class="bars" role="img" aria-label="การทดลอง METR: รู้สึกเร็วขึ้น 20 เปอร์เซ็นต์ แต่วัดจริงช้าลง 19 เปอร์เซ็นต์">
+<div class="bar"><span>สิ่งที่คนรู้สึก</span><i style="width:40%;background:var(--slate)"></i></div>
+<div class="bar f"><span>เวลาที่วัดได้จริง</span><i style="width:38%"></i></div>
+</div>
+<p class="note">แถบบน: เร็วขึ้น 20% · แถบล่าง: ช้าลง 19% (ทิศตรงข้ามกัน)</p>
+<p>ไมค์อธิบายว่าความรู้สึกเร็วขึ้นมักมาจาก cognitive load ที่ลดลง เราเหนื่อยน้อยลงจึงรู้สึกว่าไวขึ้น เช่น แก้ padding เองใช้ 10 วินาที แต่สั่ง AI ใช้ 1 นาที เขาแนะนำให้ประเมินเวลาที่จะใช้ถ้าทำเองไว้ก่อน แล้วเทียบกับเวลาจริงเมื่อใช้ AI ความต่างจะเห็นชัดที่สุดตอนเจอ issue ที่เกิดเฉพาะบางเครื่อง บางผู้ใช้ หรือบางช่วงเวลา</p>
+<blockquote>ประโยชน์ที่ได้จาก AI ไม่ได้แจกเท่ากันทุกคน คนที่แยกออกว่า code ก้อนนี้ผิดตรงไหน จะให้ AI เขียนสิบเวอร์ชันแล้วเลือกอันที่ดีที่สุดได้ใน 5 นาที คนที่แยกไม่ออกจะได้ code สิบเวอร์ชันที่ดูดีเท่ากันหมด แล้วเลือกด้วยการเดา</blockquote>
+<figure>
+<img src="img/f0980.jpg" alt="ภาพบทความ: แผนภาพ AI เป็นตัวคูณ ขยายทั้งพื้นฐานที่แน่นและพื้นฐานที่หลวม" loading="lazy" width="1280" height="720">
+<figcaption>16:20 "AI ไม่ได้ซ่อมให้ มันคูณสิ่งที่มีอยู่แล้ว"</figcaption>
+</figure>
+<figure>
+<img src="img/f1040.jpg" alt="ภาพบทความ: กราฟการทดลองที่วัดทั้งความรู้สึกและเวลาจริง รู้สึกเร็วขึ้น 20% วัดจริงช้าลง 19%" loading="lazy" width="1280" height="720">
+<figcaption>17:20 กราฟการทดลองของ METR</figcaption>
+</figure>
+</div></section>
+
+<section id="verify" class="band"><div class="wrap">
+<span class="time">19:14 – 23:44</span>
+<h2>บันได 4 ขั้นของการตรวจงาน: AI พลาดที่ขั้น 3 และ 4</h2>
+<div class="steps">
+<div class="step"><div class="num">1</div><div><b>อ่านรู้เรื่อง</b><span>code นี้อ่านแล้วเข้าใจไหม ชื่อสื่อความหมายไหม ถ้าไม่มีพื้นฐานก็แทบไม่พลาด เพราะขั้นนี้ AI ทำได้ดีอยู่แล้ว</span></div></div>
+<div class="step"><div class="num">2</div><div><b>ตรงกับที่ขอ</b><span>ทำครบทุกข้อของ requirement ไหม มีอะไรเกินมาไหม ถ้าไม่มีพื้นฐานจะพลาดข้อที่เขียนไว้ไม่ชัด แต่ถ้าเขียน 10 ข้อชัดทั้ง 10 ข้อ AI ก็ทำครบ</span></div></div>
+<div class="step hot"><div class="num">3</div><div><b>invariant ยังจริง</b><span>กฎที่ระบบห้ามละเมิดคืออะไร code นี้ละเมิดไหม ถ้าไม่มีพื้นฐานจะพลาด เช่น ยอดเงินติดลบได้, สถานะข้ามขั้นได้, ข้อมูลผู้ใช้คนหนึ่งไหลไปให้อีกคน</span></div></div>
+<div class="step hot"><div class="num">4</div><div><b>edge case ไม่พัง</b><span>ถ้าข้อมูลว่าง ซ้ำ โตพันเท่า เข้ามาพร้อมกัน หรือระบบล่มกลางคัน จะเกิดอะไรขึ้น ถ้าไม่มีพื้นฐานจะพลาดทุกอย่างที่ไปโผล่ตอนตีสองของวันที่ traffic เยอะที่สุด</span></div></div>
+</div>
+<p>ขั้น 3 กับ 4 คือที่ที่ Software Fundamental ทำงาน และเป็นสองขั้นที่คนข้ามบ่อยที่สุดเวลารีบ ถ้าไม่ได้บอกกฎเหล่านี้ใน prompt ผลลัพธ์จะขึ้นกับว่าโมเดลจะทำเองหรือไม่ เช่น สั่งให้ทำระบบแก้โปรไฟล์ตัวเอง แต่ไม่ได้ห้ามว่าผู้ใช้ห้ามอ่านโปรไฟล์ของกันผ่าน API โมเดลใหญ่อาจคิดเผื่อให้ แต่โมเดลเล็กอาจไม่ทำ และไม่ผิดด้วย เพราะไม่ได้อยู่ในขอบเขตที่สั่ง</p>
+<figure>
+<img src="img/f1180.jpg" alt="ภาพบทความ: บันได 4 ขั้นของการตรวจและตารางคำถามของแต่ละขั้น" loading="lazy" width="1280" height="720">
+<figcaption>19:40 บันได 4 ขั้นและตารางคำถามในคลิป</figcaption>
+</figure>
+<h3>สามกฎที่ code "ทำถูกตามที่สั่ง" แต่กฎพัง</h3>
+<div class="tbl"><table>
+<thead><tr><th>กฎที่อยู่ในหัวคน ไม่ได้อยู่ใน code</th><th>เคสที่กฎพัง โดยไม่มี error สักบรรทัด</th></tr></thead>
+<tbody>
+<tr><td>ยอดคงเหลือห้ามติดลบ</td><td>กดถอนสองหน้าจอพร้อมกัน: ยอด 120 ถอนหน้าละ 100 สุดท้ายเหลือ -80 (double spending)</td></tr>
+<tr><td>order ใบหนึ่งจ่ายสำเร็จได้ครั้งเดียว</td><td>กดจ่ายซ้ำตอน network timeout หรือรีเฟรชหน้า: ตัดบัตรสองรอบ ทุก request ตอบ 200</td></tr>
+<tr><td>ทุกแถวใน table ต้องมีเจ้าของ</td><td>ลบ user แต่แถวลูกยังอยู่: รายงานเดือนหน้ายังนับข้อมูลของคนที่ไม่มีแล้ว</td></tr>
+</tbody></table></div>
+<p>ทั้งสามเคสผ่าน type, lint และเทสแบบ happy path และ AI ก็อ่านว่า "ตรงกับที่สั่ง" สามกฎนี้ไม่มีอยู่ใน code แต่ถ้าละเมิดเมื่อไรลูกค้าจะโทรมา และเป็นของที่ AI ไม่มีทางรู้เองว่ามีอยู่</p>
+<p><b>invariant</b> (คำนี้จะใช้ตลอดบท) คือข้อความที่ต้องเป็นจริงเสมอไม่ว่าระบบจะเดินไปทางไหน เป็นความรู้ที่ไม่ได้อยู่ใน code แต่อยู่ในหัวของคนที่เข้าใจระบบ</p>
+<figure>
+<img src="img/f1330.jpg" alt="ภาพบทความ: กฎที่ต้องจริงเสมอกับเคสที่ code ทำถูกตามที่สั่งแต่กฎพัง สามตัวอย่าง" loading="lazy" width="1280" height="720">
+<figcaption>22:10 ตัวอย่าง invariant สามข้อ</figcaption>
+</figure>
+</div></section>
+
+<section id="layers" class="band"><div class="wrap">
+<span class="time">23:44 – 28:45</span>
+<h2>ห้าชั้นของ Software Fundamental จัดจาก SWEBOK v4</h2>
+<p>ไมค์จัดกลุ่มจาก <b>SWEBOK v4.0</b> (Software Engineering Body of Knowledge) ของ IEEE Computer Society ซึ่งเป็นเอกสารที่ตอบว่าวิชาชีพนี้ต้องรู้อะไร ไม่ใช่ tutorial แต่เป็นสารบัญของวิชาชีพ ฉบับแรกออกปี 2004 v3 ออกปี 2014 และ v4 ออก ต.ค. 2024 (ปรับปรุง v4.0a ก.ย. 2025) มี 18 knowledge area เพิ่ม Software Architecture, Software Engineering Operations และ Software Security ดาวน์โหลดฟรีได้จากเว็บ IEEE CS</p>
+<div class="layers">
+<div class="layer"><div class="num">5</div><div><b>ความปลอดภัยและการวิ่งจริง</b><p>ถ้ามันผิด จะเสียหายแค่ไหน และใครรู้ก่อน</p></div></div>
+<div class="layer"><div class="num">4</div><div><b>ความถูกต้อง</b><p>รู้ได้ยังไงว่ามันทำงานถูก และรู้ตอนไหน</p></div></div>
+<div class="layer"><div class="num">3</div><div><b>การออกแบบ</b><p>ทำไมระบบนี้ถึงแก้ยาก แล้วควรวางชิ้นส่วนยังไง</p></div></div>
+<div class="layer"><div class="num">2</div><div><b>ข้อมูลกับสถานะ</b><p>ข้อมูลถูกเก็บ อ่าน เขียน และเพี้ยนได้ยังไง</p></div></div>
+<div class="layer"><div class="num">1</div><div><b>เครื่องคำนวณข้างใต้</b><p>เครื่องทำงานยังไง ทำไมช้า ทำไมกินหน่วยความจำ</p></div></div>
+</div>
+<p>ชั้นล่างเปลี่ยนช้าที่สุดและแข็งแรงที่สุด ชั้นบนยังเป็นพื้นฐาน แต่มีเรื่องใหม่เพิ่มตามยุค เช่น prompt injection ที่เพิ่งเกิดในช่วง 2–3 ปีนี้ ชั้นล่างไม่ได้ง่ายกว่า แต่มันรองรับทุกชั้นที่อยู่บน เวลาระบบพังลึก ๆ มักพังที่ชั้นล่าง</p>
+<div class="tbl"><table>
+<thead><tr><th>ชั้น</th><th>ตอบคำถามอะไรให้เรา</th><th>ตรงกับ knowledge area ของ SWEBOK v4</th></tr></thead>
+<tbody>
+<tr><td>1 เครื่องคำนวณข้างใต้</td><td>เครื่องทำงานยังไง ทำไมช้า ทำไมกินหน่วยความจำ</td><td>Computing Foundations, Mathematical Foundations, Engineering Foundations</td></tr>
+<tr><td>2 ข้อมูลกับสถานะ</td><td>ข้อมูลถูกเก็บ อ่าน เขียน และเพี้ยนได้ยังไง</td><td>Software Construction (ส่วน data และ concurrency), Computing Foundations</td></tr>
+<tr><td>3 การออกแบบ</td><td>ทำไมระบบนี้ถึงแก้ยาก แล้วควรวางชิ้นส่วนยังไง</td><td>Software Architecture, Software Design, Software Requirements, Models and Methods</td></tr>
+<tr><td>4 ความถูกต้อง</td><td>รู้ได้ยังไงว่ามันทำงานถูก และรู้ตอนไหน</td><td>Software Testing, Software Quality, Software Maintenance, Configuration Management</td></tr>
+<tr><td>5 ความปลอดภัยและการวิ่งจริง</td><td>ถ้ามันผิด จะเสียหายแค่ไหน และใครรู้ก่อน</td><td>Software Security, Software Engineering Operations, Process, Management, Economics, Professional Practice</td></tr>
+</tbody></table></div>
+<p><b>วิธีใช้แผนที่นี้:</b> อย่าไล่เรียนจากซ้ายไปขวา หรือตั้งใจเรียนให้ครบทั้งห้าชั้นก่อนแล้วค่อยลงมือ ให้หยิบ bug ที่เพิ่งเจอมาหนึ่งตัว แล้ววางลงบนแผนที่ว่ามันเกิดที่ชั้นไหน ทำสิบครั้งจะเห็นว่าเราพลาดซ้ำอยู่ที่ชั้นใด แล้วค่อยลงแรงตรงนั้น</p>
+<figure>
+<img src="img/f1430.jpg" alt="ภาพบทความ: ห้าชั้นของ Software Fundamental เรียงจากล่างขึ้นบน" loading="lazy" width="1280" height="720">
+<figcaption>23:50 ห้าชั้นที่ครอบ 18 knowledge area ของ SWEBOK</figcaption>
+</figure>
+<figure>
+<img src="img/f1500.jpg" alt="หน้าเว็บ IEEE Computer Society เรื่อง SWEBOK พร้อมปุ่มดาวน์โหลด" loading="lazy" width="1280" height="720">
+<figcaption>25:00 หน้าเว็บ SWEBOK ของ IEEE Computer Society</figcaption>
+</figure>
+<figure>
+<img src="img/f1650.jpg" alt="ภาพบทความ: ตารางห้าชั้นเทียบ knowledge area ของ SWEBOK v4" loading="lazy" width="1280" height="720">
+<figcaption>27:30 ตารางเทียบห้าชั้นกับ SWEBOK v4</figcaption>
+</figure>
+</div></section>
+
+<section id="l1" class="band"><div class="wrap">
+<span class="time">28:45 – 33:25</span>
+<h2>ชั้น 1 เครื่องคำนวณข้างใต้: ถ้าของจริงใหญ่กว่านี้พันเท่า</h2>
+<p>คำถามของชั้นนี้คือ "ของที่เขียนไปแล้ว จะเป็นยังไงเมื่อของจริงใหญ่กว่าพันเท่า" ซึ่งเป็นคำถามที่เทสสีเขียวตอบให้ไม่ได้</p>
+<ul>
+<li><b>Big O:</b> code สองแบบผ่านเทสที่ 100 แถวเหมือนกัน แต่ที่ล้านแถวต่างกันมาก ช่วงซ้ายของกราฟเส้นแทบทับกัน เราจึงมั่นใจผิดได้ง่ายตอนเทสด้วยข้อมูลชุดเล็ก</li>
+<li><b>data structure:</b> array, linked list, hash map, set, stack, queue, heap ถ้าไม่มีความรู้นี้ เราบอก AI ได้แค่ "ทำให้เร็วขึ้น" และ AI อาจ optimize ใน data structure เดิมแทนที่จะเปลี่ยนเป็น set หรือ heap</li>
+<li><b>N+1 problem:</b> จะนับจำนวน order ของผู้ใช้ทุกคน ถ้าทำตรงไปตรงมาคือ query รายชื่อ 1 ครั้งแล้ว query order อีก N ครั้ง แก้ได้ด้วย join หรือนับในฐานข้อมูลครั้งเดียว</li>
+<li><b>memory และ network:</b> stack/heap, garbage collector, TCP, DNS, TLS, HTTP และคำถามว่าทำไม <code>0.3 + 0.6</code> ใน JavaScript ได้ <code>0.8999…</code> (floating point)</li>
+</ul>
+<figure>
+<img src="img/f1730.jpg" alt="ภาพบทความ: กราฟเวลาเทียบขนาดข้อมูล n log n และ n กำลังสอง พร้อมกราฟ Big O จาก Wikimedia" loading="lazy" width="1280" height="720">
+<figcaption>28:50 กราฟ Big O: ช่วงข้อมูลเล็กเส้นแทบทับกัน</figcaption>
+</figure>
+<figure>
+<img src="img/f1770.jpg" alt="ภาพบทความ: ตาราง keyword ของชั้น 1 คืออะไร และคำถามที่ใช้จับงาน AI" loading="lazy" width="1280" height="720">
+<figcaption>29:30 ตาราง keyword ของชั้น 1</figcaption>
+</figure>
+<div class="kw"><code>array · linked list · hash map · set · stack · queue · heap · tree · graph</code><code>Big-O · time/space complexity · amortized</code><code>nested loop · N+1 · early exit · precompute · memoization</code><code>stack vs heap · pointer · reference · GC · memory leak · cache locality</code><code>process · thread · context switch · blocking I/O · event loop · concurrency vs parallelism</code><code>TCP · DNS · TLS · HTTP semantics · latency vs bandwidth · timeout · retry</code><code>UTF-8 · floating point · integer overflow · timezone · epoch</code></div>
+<p>ตัวอย่างคำถามที่ใช้จับงาน AI ในตาราง: "โครงสร้างที่มันเลือกเหมาะกับรูปแบบการใช้งานจริงไหม", "ก้อนนี้เป็น O(n) หรือ O(n²) แล้ว n จริงในระบบเราเท่าไร", "มี loop ซ้อน loop หรือการค้นหาอยู่ใน loop ไหม", "ถ้าปลายทางช้า 5 วินาที code นี้ทำอะไร", "เอา float มาเก็บเงินไหม เก็บเวลาเป็น local time ไหม"</p>
+<figure>
+<img src="img/f1890.jpg" alt="ภาพบทความ: Latency Numbers และ Computer Memory Hierarchy" loading="lazy" width="1280" height="720">
+<figcaption>31:30 memory hierarchy และ "Latency Numbers Every Programmer Should Know" ไม่ต้องจำตัวเลข แต่ต้องรู้ว่าแต่ละชั้นห่างกันหลายหลัก</figcaption>
+</figure>
+<h3>ตัวอย่าง code: หน้าที่เหมือนกัน ต่างกันแค่ data structure</h3>
+<pre><code>// O(n × m): includes ต้องไล่ b ใหม่ทุกครั้ง
+export function commonSlow(a: string[], b: string[]): string[] {
+  return a.filter((x) =&gt; b.includes(x));
+}
+
+// O(n + m): สร้าง Set ครั้งเดียว แล้วค้นด้วย has เป็น O(1)
+export function commonFast(a: string[], b: string[]): string[] {
+  const seen = new Set(b);
+  return a.filter((x) =&gt; seen.has(x));
+}</code></pre>
+<p class="note">เรียบเรียงจากไฟล์ <code>compare.ts</code> ในคลิป ซึ่งมีสคริปต์วัดเวลาด้วยข้อมูล 40,000 แถวต่อท้าย</p>
+<figure>
+<img src="img/f1950.jpg" alt="ภาพบทความ: code compare.ts ฟังก์ชัน commonSlow และ commonFast" loading="lazy" width="1280" height="720">
+<figcaption>32:30 code ในคลิป</figcaption>
+</figure>
+</div></section>
+
+<section id="l2" class="band"><div class="wrap">
+<span class="time">33:25 – 41:15</span>
+<h2>ชั้น 2 ข้อมูลกับสถานะ: อ่านถูกทุกบรรทัด แต่ผลลัพธ์ผิด</h2>
+<p>ชั้นนี้คือที่ที่ code อ่านดูถูกต้องทุกบรรทัด แต่ผลลัพธ์ผิด เพราะความผิดไม่ได้อยู่ในบรรทัดไหนเลย มันอยู่ในลำดับที่หลายอย่างเกิดขึ้นพร้อมกัน ไมค์บอกว่าชั้นนี้เป็นชั้นที่เจอ issue บ่อยที่สุดจากประสบการณ์ของเขา เพราะเราเทสคนเดียว จึงคิดแต่เคสคนเดียว</p>
+<ul>
+<li><b>race condition:</b> ระบบนับคะแนนเลือกตั้ง ดึงค่าเดิมมา +1 แล้วเซฟทับ คำขอ A และ B อ่านได้ 10 พร้อมกัน ต่างคนเขียน 11 ทั้งที่ควรได้ 12</li>
+<li><b>idempotency:</b> ยิงคำขอตัดเงินแล้ว timeout หน้าเว็บตัดการรอ แต่ backend ยังทำต่อจนเสร็จ ถ้ายิงซ้ำแล้วตัดได้อีก ก็ตัดสองรอบ ต่อให้ยิงซ้ำ ผลต้องเหมือนทำครั้งเดียว</li>
+<li><b>transaction และ ACID:</b> หลายคำสั่งต้องสำเร็จพร้อมกันหรือไม่สำเร็จเลย, isolation level, deadlock</li>
+<li><b>cache:</b> เมื่อไรควรเซฟ เมื่อไรต้องล้าง ข้อมูลเก่าได้กี่วินาที</li>
+<li><b>scale ออกด้านข้าง:</b> replication, sharding, CAP theorem และ trade-off เช่น ระบบธนาคารยอมให้ยอดที่แสดงช้าไปนิด แต่การถอนต้องถูกเสมอ (มีเงิน 100 กดถอน 80 สองครั้ง ครั้งที่สองต้องถูกบล็อกแม้ผู้ใช้ยังเห็นยอดเก่า) หรือระบบขายตั๋วรับได้ 100 คนพร้อมกัน ที่เหลือไปต่อคิว</li>
+</ul>
+<figure>
+<img src="img/f2010.jpg" alt="ภาพบทความ: สองอย่างที่ code อ่านถูกทุกบรรทัดแต่ผลลัพธ์ผิด race condition และ retry ที่ไม่ idempotent" loading="lazy" width="1280" height="720">
+<figcaption>33:30 สองเคสที่ไม่มี error ไม่มี log และไม่มี test ปกติตัวไหนจับได้</figcaption>
+</figure>
+<figure>
+<img src="img/f2110.jpg" alt="ภาพบทความ: ตาราง keyword ของชั้น 2" loading="lazy" width="1280" height="720">
+<figcaption>35:10 ตาราง keyword ของชั้น 2</figcaption>
+</figure>
+<div class="kw"><code>relational model · normalization · foreign key · constraint</code><code>index · B-tree · query plan · full table scan · N+1 query</code><code>transaction · ACID · isolation level · dirty read · lost update · deadlock</code><code>race condition · optimistic/pessimistic locking · version column · atomic update</code><code>idempotency key · at-least-once · exactly-once · retry storm</code><code>cache · TTL · stale read · cache invalidation · thundering herd</code><code>replication · sharding · eventual consistency · CAP · tail latency · backpressure</code></div>
+<p>ทำไมชั้นนี้เป็นจุดบอดของงานที่ AI เขียน: สิ่งที่ตัดสินว่า code ถูกหรือผิด ไม่ได้อยู่ในไฟล์ที่ AI เห็น มันอยู่ที่ว่าระบบเรามีกี่ instance, มี worker กี่ตัว, queue ส่งซ้ำได้ไหม, database ตั้ง isolation level ไว้เท่าไร ถ้าเราไม่บอก AI จะเขียนเวอร์ชันที่ถูกต้องในโลกที่มีผู้ใช้คนเดียว</p>
+<h3>ตัวอย่าง code: read-modify-write สามแบบ</h3>
+<pre><code>// ผิด: อ่านมาก่อนแล้วค่อยเขียน สองคำขอพร้อมกันจะได้เลขซ้ำ
+const row = await db.select().from(counters).where(eq(counters.id, id)).get();
+await db.update(counters).set({ n: row.n + 1 }).where(eq(counters.id, id)).run();
+
+// ถูก: ให้ database บวกเองในคำสั่งเดียว (atomic update)
+await db.update(counters)
+  .set({ n: sql`${counters.n} + 1` })
+  .where(eq(counters.id, id))
+  .run();
+
+// ถูก: optimistic lock ด้วย version ถ้ามีคนแก้ก่อน update จะไม่โดนแถวไหน
+const updated = await db.update(counters)
+  .set({ n: next, version: row.version + 1 })
+  .where(and(eq(counters.id, id), eq(counters.version, row.version)))
+  .returning().all();
+if (updated.length === 0) throw new Error("ข้อมูลเปลี่ยนไปแล้ว ให้อ่านใหม่แล้วลองอีกครั้ง");</code></pre>
+<p class="note">เรียบเรียงจากไฟล์ <code>counter.ts</code> ในคลิป บรรทัดที่เป็นหัวใจคือการย้าย "การอ่านค่าเดิม" เข้าไปอยู่ในคำสั่งเดียวกับ "การเขียนค่าใหม่" ทำให้การชนกันกลายเป็น error ที่เราจัดการได้</p>
+<figure>
+<img src="img/f2410.jpg" alt="ภาพบทความ: code counter.ts แบบ read-modify-write แบบ atomic และแบบ optimistic lock" loading="lazy" width="1280" height="720">
+<figcaption>40:10 code ในคลิป</figcaption>
+</figure>
+<p><b>ลองทำเองได้ทันที:</b> เปิด <code>EXPLAIN</code> กับ query ที่ช้าที่สุดในโปรเจกต์ตัวเอง และยิง request พร้อมกัน 50 อันไปที่ endpoint ที่มีการนับหรือตัดยอด แล้วดูว่าตัวเลขสุดท้ายถูกไหม</p>
+</div></section>
+
+<section id="l3" class="band"><div class="wrap">
+<span class="time">41:15 – 47:51</span>
+<h2>ชั้น 3 การออกแบบ: ทำไมระบบนี้แก้ยากขึ้นทุกเดือน</h2>
+<p>ชั้นนี้ตอบคำถาม "ทำไมยิ่งเพิ่มฟีเจอร์ ยิ่งแก้ยาก" และเป็นชั้นที่ AI ช่วยได้น้อยที่สุด เพราะมันเขียนได้ทุกแบบเท่า ๆ กัน ส่วนคำถามว่าควรเป็นแบบไหน ต้องมีคนเป็นเจ้าของคำตอบ</p>
+<p>สัญญาณที่ไมค์ให้สังเกต: เห็นชัดว่า bug หน้านี้เหมือน bug อีกหน้า แต่แก้หน้านี้แล้วอีกหน้าไม่เปลี่ยน แปลว่าสองที่นั้นเขียนแยกกันทั้งที่ควรใช้ร่วมกัน ไมค์เจอเองกับ whiteboard สองตัวของเขา (แบบ real-time กับแบบวาดเอง) ที่ควรทำงานเหมือนกัน แต่ AI เขียน code แยกเป็นสองชุด เพราะมองว่าเขียนใหม่ง่ายกว่าไปอ่านของเดิม (การเขียนใช้ token น้อยกว่าการอ่านหลายไฟล์)</p>
+<figure>
+<img src="img/f2610.jpg" alt="whiteboard ของไมค์ที่ใช้สอน แผนภาพ Prompt, Context และ Loop Engineering" loading="lazy" width="1280" height="720">
+<figcaption>43:30 whiteboard ที่ใช้เป็นตัวอย่างใน case code ซ้ำสองชุด</figcaption>
+</figure>
+<ul>
+<li><b>abstraction และ interface:</b> อุปมารีโมททีวี หน้าตาปุ่มแต่ละยี่ห้อต่างกัน แต่กดเพิ่มเสียงหรือกดเลข 1 แล้วทำงานเหมือนกันเสมอ ต้องหาให้เจอว่าส่วนไหนคือ interface ส่วนไหนคือเบื้องหลังที่เปลี่ยนได้ และส่วนไหนใช้ร่วมกันได้ (หน้าเว็บคือ component ที่ import ใช้หลายหน้า)</li>
+<li><b>deep module (John Ousterhout):</b> ต้นทุนของ module คือสิ่งที่คนเรียกต้องรู้ ผลตอบแทนคือสิ่งที่มันทำให้ module ที่ดีคือ interface แคบแต่ทำงานให้มาก</li>
+<li><b>information hiding (David Parnas, 1972):</b> แบ่ง module ตามสิ่งที่แต่ละ module ซ่อนไว้ ไม่ใช่ตามขั้นตอนการทำงาน หลักการนี้ยังใช้ได้ตรง ๆ กับ code ที่ AI เขียนในปี 2026</li>
+<li><b>coupling, refactoring, design pattern, domain model:</b> แก้ชิ้นนี้กระทบชิ้นไหน, จัดบ้านให้พร้อมรับการเปลี่ยนแปลง, ให้ AI ทำตาม pattern ที่ศึกษามา, ใช้ชื่อในระบบให้ตรงกับที่ธุรกิจเรียก (คำว่า "เซลล์" ที่หมายถึงการขาย กับ "เซลล์" ที่หมายถึงคนขาย)</li>
+</ul>
+<figure>
+<img src="img/f2490.jpg" alt="ภาพบทความ: แผนภาพ deep module เทียบ shallow module ของ Ousterhout" loading="lazy" width="1280" height="720">
+<figcaption>41:30 ต้นทุนของ module คือสิ่งที่คนเรียกต้องรู้ ผลตอบแทนคือสิ่งที่มันทำให้</figcaption>
+</figure>
+<figure>
+<img src="img/f2680.jpg" alt="ภาพบทความ: ตาราง keyword ของชั้น 3" loading="lazy" width="1280" height="720">
+<figcaption>44:40 ตาราง keyword ของชั้น 3</figcaption>
+</figure>
+<div class="kw"><code>abstraction · interface · information hiding · encapsulation</code><code>coupling · cohesion · separation of concerns · dependency direction</code><code>deep module · shallow module · change amplification · cognitive load</code><code>refactoring · technical debt · code smell · YAGNI · premature abstraction</code><code>design pattern · composition over inheritance · dependency inversion</code><code>domain model · bounded context · ubiquitous language · naming</code></div>
+<p><b>จุดที่ AI ทำให้ชั้นนี้เสี่ยงกว่าเดิม:</b> การเขียนของใหม่ถูกกว่าการไปทำความเข้าใจของเก่ามาก ขอ AI สร้าง helper ใหม่ใช้ 10 วินาที ส่วนการไปหาว่ามี helper ที่ทำแบบนี้อยู่แล้วหรือเปล่าใช้ 10 นาที ข้อมูลของ GitClear วัดได้ว่า block ที่ซ้ำกันเพิ่มขึ้นราวแปดเท่าในปี 2024 และสัดส่วนบรรทัดที่ถูก refactor ลดจาก 24.1% เหลือ 9.5% เป็นปีแรกที่ code ซ้ำมากกว่า code ที่ถูกย้าย</p>
+<p><b>ทำได้ทันที:</b> ก่อนสั่งให้ AI เขียนของใหม่ ให้สั่งค้นก่อนหนึ่งรอบเสมอ เช่น "มีอะไรใน repo นี้ที่ทำเรื่องนี้อยู่แล้วบ้าง แสดงเป็นรายการไฟล์กับบรรทัด" คำสั่งเดียวนี้เปลี่ยนต้นทุนของการค้นจาก 10 นาทีเหลือ 20 วินาที</p>
+<p class="note">ในบทความยกคำพูดของ Matt Pocock ว่า code ไม่ได้ถูกลง code ที่ออกแบบไม่ดีต่างหากที่แพงขึ้น เพราะ AI ขยายทุกอย่างใน codebase</p>
+</div></section>
+
+<section id="l4" class="band"><div class="wrap">
+<span class="time">47:51 – 51:11</span>
+<h2>ชั้น 4 ความถูกต้อง: เปลี่ยนความรู้ในหัวเป็นด่านที่ทำงานเองทุกครั้ง</h2>
+<p>ชั้นนี้ให้ผลตอบแทนต่อเวลาเรียนสูงที่สุดในยุค AI เพราะมันเปลี่ยนความรู้ที่อยู่ในหัวให้กลายเป็นด่านที่ทำงานเองทุกครั้ง และด่านนั้นตรวจ code ที่ AI เขียนได้ทันทีโดยไม่ต้องรอเรา</p>
+<p>ทุกสิ่งที่เราตรวจด้วยมือ ต้องเปลี่ยนเป็น code ได้: ใส่ค่านี้ค่านั้นแล้วถูกไหม (unit test), ยิง API แล้วข้อมูลใน database เปลี่ยนไหม (integration test), เปิดหน้าเว็บเล่นจนจบแล้วรู้ได้ยังไงว่าถูก (end-to-end test) นอกจากเทสยังมี code review ซึ่งควรรีวิวตัวเทสด้วยว่าครอบคลุมสิ่งที่ระบุไว้จริง</p>
+<figure>
+<img src="img/f2900.jpg" alt="ภาพบทความ: ตาราง keyword ของชั้น 4" loading="lazy" width="1280" height="720">
+<figcaption>48:20 ตาราง keyword ของชั้น 4</figcaption>
+</figure>
+<div class="kw"><code>unit · integration · end-to-end test · test pyramid</code><code>boundary value · equivalence partition · edge case · happy path</code><code>property-based testing · invariant · fuzzing · mutation testing</code><code>flaky test · deterministic · test double · fixture · coverage</code><code>static typing · type inference · null safety · parse, don't validate</code><code>assertion · precondition · postcondition · fail fast</code><code>code review · minimal reproduction · bisect · hypothesis · observability · log · metric · trace</code></div>
+<p>ตัวอย่างคำถามจากตาราง: "เทสอยู่ชั้นไหน และเรามีเทสชั้นล่างรองรับพอไหม", "เทสไว้แค่ทางที่ทุกอย่างเรียบร้อย หรือเทสค่าที่ boundary ด้วย", "กฎของระบบข้อไหนที่ต้องจริงเสมอ แล้วเราเขียนเทสมันไว้ไหม", "ค่าที่อาจไม่มีอยู่ ถูกบังคับให้จัดการหรือหลุดเป็น undefined ได้", "เรากำลังพิสูจน์สมมติฐาน หรือกำลังสุ่มแก้ไปเรื่อย ๆ"</p>
+<h3>เทสที่ยืนยัน "กฎ" แทนที่จะยืนยัน "ค่า"</h3>
+<pre><code>import { test, expect } from "bun:test";
+import { applyPayment } from "../../app/lib/billing";
+
+// สุ่ม input จำนวนมาก แล้วยืนยันกฎ ไม่ใช่ค่าใดค่าหนึ่ง
+test("ยอดคงเหลือห้ามติดลบ ไม่ว่าจะจ่ายด้วยจำนวนเท่าไหร่", () =&gt; {
+  for (let i = 0; i &lt; 2000; i++) {
+    const balance = Math.floor(Math.random() * 100000);
+    const amount = Math.floor(Math.random() * 200000) - 50000; // รวมค่าติดลบและค่าเกินยอด
+    const next = applyPayment({ balance }, amount);
+    expect(next.balance).toBeGreaterThanOrEqual(0);
+  }
+});
+
+// กฎที่สอง: จ่ายซ้ำด้วย idempotency key เดิม ต้องได้ผลเท่าจ่ายครั้งเดียว
+test("จ่ายซ้ำด้วย key เดิม ต้องได้ผลเท่ากับจ่ายครั้งเดียว", () =&gt; {
+  const once = applyPayment({ balance: 500 }, 100, { key: "abc" });
+  const twice = applyPayment(once, 100, { key: "abc" });
+  expect(twice.balance).toBe(once.balance);
+});</code></pre>
+<p class="note">เรียบเรียงจากไฟล์ <code>invariant.test.ts</code> ในคลิป</p>
+<p>บรรทัดที่เป็นหัวใจคือ <code>expect(next.balance).toBeGreaterThanOrEqual(0)</code> มันไม่ได้บอกว่าคำตอบควรเป็นเท่าไร บอกแค่ว่าอะไร "ห้ามเกิด" เทสแบบนี้เขียนครั้งเดียวแล้วยืนอยู่ได้นาน ต่อให้ implementation ข้างในถูก AI เขียนใหม่ทั้งหมดสิบรอบ ส่วน loop 2,000 รอบคือการให้สุ่มหาเคสที่เราไม่ได้นึกถึงเอง ถ้าอยากได้มากกว่านี้ใช้ <code>fast-check</code> ที่เป็น property-based testing เต็มรูปแบบ</p>
+<figure>
+<img src="img/f3000.jpg" alt="ภาพบทความ: code invariant.test.ts เทสยอดเงินห้ามติดลบและเทส idempotency" loading="lazy" width="1280" height="720">
+<figcaption>50:00 code ในคลิป</figcaption>
+</figure>
+</div></section>
+
+<section id="l5" class="band"><div class="wrap">
+<span class="time">51:11 – 53:30</span>
+<h2>ชั้น 5 ความปลอดภัยและการวิ่งจริง: ถ้ามันผิด จะวิ่งไปได้ไกลแค่ไหน</h2>
+<p>ชั้น 4 ถามว่า "AI เขียนผิดไหม" ชั้น 5 ถามว่า "ถ้ามันผิด ความผิดนั้นวิ่งไปได้ไกลแค่ไหน และใครรู้ก่อน" เป็นชั้นเดียวที่ออกแบบไว้ล่วงหน้าได้โดยไม่ต้องรู้เลยว่าจะพลาดเรื่องอะไร ประโยคนี้เองก็ใช้เป็น prompt สำหรับ security review ได้</p>
+<p>ช่องโหว่มักไม่ได้มาจากรูเดียว แต่มาจากการปิดทุกชั้นไม่ครบ แต่ละด่านจับคนละอย่าง ด่านที่หายไปบ่อยที่สุดคือด่านขวาสุด คือการให้สิทธิ์เท่าที่จำเป็น เพราะการให้สิทธิ์เต็มสะดวกกว่า คำว่า "ทำให้ปลอดภัยที่สุด" กว้างเกินไปจนตรวจทีละเคสไม่ได้ ต้องแตกเป็น authentication, authorization, least privilege, OWASP, injection, XSS, SSRF, library ที่ใช้ และสัญญาณเตือน เช่น alert เมื่อมี user แปลกเข้า database หรือข้อมูลโตผิดปกติ และต้องถามด้วยว่า rollback ได้เร็วแค่ไหน</p>
+<figure>
+<img src="img/f3110.jpg" alt="Swiss cheese model: defensive layers จับ hazard ได้บางส่วน จนรูของทุกชั้นเรียงตรงกันจึงเกิด incident" loading="lazy" width="1280" height="720">
+<figcaption>51:50 Swiss cheese model ทุกด่านมีรูของตัวเอง (code review หลุดบ้าง, test เขียนไม่ครบ, สิทธิ์ตั้งกว้างไว้ก่อน) แต่ถ้าวางซ้อนกันหลายชั้น อุบัติเหตุจะเกิดก็ต่อเมื่อรูเรียงตรงกันพอดี</figcaption>
+</figure>
+<figure>
+<img src="img/f3120.jpg" alt="ภาพบทความ: ตาราง keyword ของชั้น 5" loading="lazy" width="1280" height="720">
+<figcaption>52:00 ตาราง keyword ของชั้น 5</figcaption>
+</figure>
+<div class="kw"><code>OWASP Top 10 · injection · XSS · CSRF · SSRF · path traversal</code><code>authentication · authorization · least privilege · fail closed · defense in depth</code><code>secret management · environment variable · key rotation · .gitignore</code><code>supply chain · dependency audit · SBOM · lockfile · typosquatting</code><code>12-factor app · immutable deploy · rollback · feature flag · CI/CD</code><code>SLI · SLO · error budget · alert · on-call · postmortem</code><code>DORA four keys · deployment frequency · lead time · change failure rate · MTTR</code><code>prompt injection · OWASP Top 10 for LLM · tool permission · sandbox · human in the loop</code></div>
+<p><b>ของใหม่ที่เพิ่งเพิ่มเข้ามาในชั้นนี้คือ prompt injection:</b> เมื่อ agent อ่านไฟล์ อ่านหน้าเว็บ หรืออ่าน issue ได้ ข้อความที่มันอ่านก็กลายเป็น input ที่ไม่น่าเชื่อถือทันที เหมือน input จากผู้ใช้ที่เราไม่เคยไว้ใจมาตลอด หลักการที่ใช้รับมือเป็นหลักการเดิมทั้งหมด คืออย่าเชื่อ input, ให้สิทธิ์เท่าที่จำเป็น, แยกทางข้อมูลออกจากทางคำสั่ง OWASP Top 10 for LLM Applications ก็เป็นเอกสารแบบเดียวกับ OWASP Top 10 ตัวเดิม สิ่งที่เปลี่ยนคือช่องทางเข้า ไม่ใช่หลักการ</p>
+</div></section>
+
+<section id="examples" class="band"><div class="wrap">
+<span class="time">53:30 – 55:10</span>
+<h2>สามตัวอย่างที่เอาพื้นฐานไปจับงานของ AI ได้จริง</h2>
+<p>ทั้งสามตัวอย่างใช้ของที่มีอยู่แล้วในเครื่อง ไม่ต้องติดตั้งอะไรเพิ่ม เรียงจากปลอดภัยที่สุดไปเสี่ยงที่สุด และสิ่งที่เพิ่มเข้ามาไม่ใช่ prompt ที่ยาวขึ้น แต่เป็นด่านที่มากขึ้น</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><div><b>งานอ่านล้วน: บังคับให้มันกางสมมติฐานออกมาก่อน</b><span>ใช้ตอนหลัง AI ส่ง code มาให้ และก่อนที่เราจะอ่านมันจริงจัง สั่งให้ตอบสั้น ๆ 4 ข้อ: invariant ที่ code นี้ต้องรักษาคืออะไร, complexity เท่าไรเมื่อข้อมูลโต, จะเกิดอะไรเมื่อมีคำขอพร้อมกัน, พฤติกรรมตอนพังหรือปลายทาง timeout เป็นอย่างไร ข้อไหนตอบไม่ได้ให้ตอบว่า "ไม่รู้" จุดประสงค์ไม่ได้ให้มันตรวจตัวเอง แต่บังคับให้สิ่งที่มันคิดไว้ในใจออกมาเป็นข้อความที่เราตรวจได้</span></div></div>
+<div class="step"><div class="num">2</div><div><b>งานที่ไม่รู้ขนาด: อย่าเถียงกันด้วยความรู้สึก ให้วัด</b><span>ใช้ตอนที่เถียงกันว่าวิธีไหนเร็วกว่า สคริปต์ <code>scale-check.sh</code> รัน <code>commonSlow</code> ที่ n = 5,000 ถึง 40,000 แล้วดูว่าเวลาโตกี่เท่าเมื่อ n เพิ่มสองเท่า ผลจริงคือโตประมาณ 4 เท่าทุกครั้ง ซึ่งเป็นลายเซ็นของ O(n²) ตัวเลขเดี่ยว ๆ บอกอะไรไม่ได้มากเพราะขึ้นกับเครื่อง แต่อัตราการโตเป็นของที่ย้ายข้ามเครื่องได้</span></div></div>
+<div class="step"><div class="num">3</div><div><b>งานแตะของจริง: ตั้งด่านที่อ่านได้อย่างเดียว</b><span>ใช้ตอน agent เริ่มแก้ไฟล์ในงานจริง สร้าง subagent ชื่อ <code>fundamentals-reviewer</code> ที่ใช้ได้เฉพาะเครื่องมืออ่าน (Read, Grep, Glob) ให้รีวิว diff ตามห้าชั้น แล้วรายงานกลับ agent หลักโดยไม่แก้อะไร จุดที่คนมักพลาดคือให้เครื่องมือเป็น allowlist แล้วเผลอใส่ Bash เข้าไป ซึ่งทำให้ไม่ read-only อีกต่อไป เพราะ shell เขียนไฟล์ได้</span></div></div>
+</div>
+<figure>
+<img src="img/f3230.jpg" alt="ภาพบทความ: ตัวอย่างที่ 1 prompt ให้ AI ตอบ 4 ข้อหลังเขียน code" loading="lazy" width="1280" height="720">
+<figcaption>53:50 ตัวอย่างที่ 1</figcaption>
+</figure>
+<div class="tbl"><table>
+<thead><tr><th>ขนาดข้อมูล n</th><th>เวลาที่วัดได้จริง</th><th>โตกี่เท่าเมื่อ n เพิ่มสองเท่า</th></tr></thead>
+<tbody>
+<tr><td>5,000</td><td>92.1 ms</td><td>–</td></tr>
+<tr><td>10,000</td><td>212.7 ms</td><td>2.3 เท่า</td></tr>
+<tr><td>20,000</td><td>811.6 ms</td><td>3.8 เท่า</td></tr>
+<tr><td>40,000</td><td>4,010.9 ms</td><td>4.9 เท่า</td></tr>
+</tbody></table></div>
+<p class="note">ผลวัด <code>commonSlow</code> บนเครื่องของผู้เขียนบทความ ตามที่แสดงในคลิป</p>
+<figure>
+<img src="img/f3270.jpg" alt="ภาพบทความ: ตารางผลวัดเวลา commonSlow ที่ขนาดข้อมูลต่าง ๆ" loading="lazy" width="1280" height="720">
+<figcaption>54:30 ตัวอย่างที่ 2</figcaption>
+</figure>
+<figure>
+<img src="img/f3290.jpg" alt="ภาพบทความ: ไฟล์ subagent fundamentals-reviewer ที่ใช้เครื่องมืออ่านอย่างเดียว" loading="lazy" width="1280" height="720">
+<figcaption>54:50 ตัวอย่างที่ 3</figcaption>
+</figure>
+</div></section>
+
+<section id="summary" class="band"><div class="wrap">
+<span class="time">55:10 – 56:49</span>
+<h2>ห้าคำถามก่อนกด merge</h2>
+<blockquote>Software Fundamental ไม่ได้สำคัญน้อยลงเพราะ AI มันแค่ย้ายที่โชว์ตัว จากตอนที่เราพิมพ์ ไปเป็นตอนที่เราตัดสินใจว่าจะรับหรือไม่รับสิ่งที่มันส่งมา</blockquote>
+<div class="q">
+<div><small>ชั้น 1</small>ข้อมูลโตเป็น n แล้วไหวไหม</div>
+<div><small>ชั้น 2</small>สองคนกดพร้อมกันแล้วเป็นยังไง</div>
+<div><small>ชั้น 3</small>แก้ตรงนี้กระทบตรงไหน</div>
+<div><small>ชั้น 4</small>กฎของระบบนี้คืออะไร</div>
+<div><small>ชั้น 5</small>ถ้าพังจะเสียหายแค่ไหน</div>
+</div>
+<p>ไมค์แนะนำให้ถ่ายภาพห้าคำถามนี้เก็บไว้ ใช้ถามตัวเองหรือถาม AI กับ source code ก่อน merge ข้อไหนตอบไม่ได้คือข้อที่ยังไม่ได้ตรวจ และไม่ใช่ความผิดของ AI ถ้าคำตอบหลุด</p>
+<ul>
+<li><b>นิยาม:</b> ความรู้ที่อธิบายว่าซอฟต์แวร์ทำงานและพังได้อย่างไร ในระดับที่ยังจริงแม้เปลี่ยนภาษา framework หรือคนเขียน</li>
+<li><b>คัดด้วยสามคำถาม:</b> ย้ายข้ามได้ไหม, อธิบายความพังได้ไหม, อีกสิบปียังจริงไหม</li>
+<li><b>ทำไมยุคนี้สำคัญ:</b> ต้นทุนการเขียนลดลง ต้นทุนการตรวจเท่าเดิม และ AI เป็นตัวคูณของสิ่งที่เรามีอยู่</li>
+<li><b>ที่ที่มันทำงาน:</b> ขั้น 3 (invariant) และขั้น 4 (edge case) ของบันไดการตรวจ</li>
+</ul>
+<figure>
+<img src="img/f3340.jpg" alt="ภาพบทความ: สรุปห้าคำถามของห้าชั้น" loading="lazy" width="1280" height="720">
+<figcaption>55:40 ภาพสรุปในคลิป</figcaption>
+</figure>
+</div></section>
+
+</main>
+
+<footer class="band"><div class="wrap">
+<p>สรุปจากคลิป "Software Fundamental คืออะไร ?" ของช่อง mikelopster (<a href="https://www.youtube.com/watch?v=lghDsesnWmU">youtube.com/watch?v=lghDsesnWmU</a>) เนื้อหาเรียบเรียงจากคำบรรยายอัตโนมัติภาษาไทยของคลิปร่วมกับภาพหน้าจอ ภาพทั้งหมดจับจากคลิป ซึ่งแสดงบทความบน mklp.dev ที่ไมค์เปิดประกอบการเล่า ตัวอย่าง code พิมพ์ใหม่จากภาพหน้าจอ อาจต่างจากต้นฉบับเล็กน้อย</p>
+</div></footer>
+
+</body>
+</html>
