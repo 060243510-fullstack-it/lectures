@@ -5,8 +5,7 @@
 | สัปดาห์ | เรื่อง | สไลด์มีแอนิเมชัน | PDF |
 |---|---|---|---|
 | 1 | Web · Git · AI | [week01/index.html](week01/index.html) | [week01/week01-slides.pdf](week01/week01-slides.pdf) |
-| 2 | JavaScript · TypeScript | [week02/index.html](week02/index.html) | [week02/week02-slides.pdf](week02/week02-slides.pdf) |
-| 2 (ชดเชย) | JavaScript · TypeScript · DOM · Event · Lab 2 | [week02-makeup/index.html](week02-makeup/index.html) | [week02-makeup/week02.pdf](week02-makeup/week02.pdf) |
+| 2 | JavaScript · TypeScript · DOM · Event · Lab 2 | [week02/index.html](week02/index.html) | [week02/week02-slides.pdf](week02/week02-slides.pdf) |
 | 4 | React: component · props · state · Hook | [week04/index.html](week04/index.html) | [week04/week04-slides.pdf](week04/week04-slides.pdf) |
 | เสริม | Software Fundamental (สรุปคลิป) | [software-fundamental/index.html](software-fundamental/index.html) | - |
 
