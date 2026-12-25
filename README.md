@@ -7,7 +7,7 @@
 | 1 | Web · Git · AI | [week01/index.html](week01/index.html) | [week01/week01-slides.pdf](week01/week01-slides.pdf) |
 | 2 | JavaScript · TypeScript · DOM · Event · Lab 2 | [week02/index.html](week02/index.html) | [week02/week02-slides.pdf](week02/week02-slides.pdf) |
 | 4 | React: component · props · state · Hook | [week04/index.html](week04/index.html) | [week04/week04-slides.pdf](week04/week04-slides.pdf) |
-| 5 | TanStack Query: async · fetch · useQuery · useMutation | - | [week05/week05-slides.pdf](week05/week05-slides.pdf) |
+| 5 | TanStack Query: async · fetch · useQuery · useMutation | [week05/index.html](week05/index.html) | [week05/week05-slides.pdf](week05/week05-slides.pdf) |
 | เสริม | Software Fundamental (สรุปคลิป) | [software-fundamental/index.html](software-fundamental/index.html) | - |
 
 ## วิธีเปิดสไลด์แอนิเมชัน
